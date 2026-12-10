@@ -45,11 +45,11 @@ class PlaywrightJobScraper:
                     print("Cards found:", len(cards))
 
                     for card in cards:
-                        title_el = await card.query_selector("h2.jobTitle span")
+                        title_el = await card.query_selector("h3.jobTitle span")
                         company_el = await card.query_selector("[data-testid='company-name']")
                         location_el = await card.query_selector("[data-testid='text-location']")
                         salary_el = await card.query_selector("li[data-testid='attribute_snippet_testid salary-snippet-container']")
-                        link_el = await card.query_selector("h2.jobTitle a")
+                        link_el = await card.query_selector("h3.jobTitle a")
 
                         title = await title_el.evaluate("(el) => el.innerText") if title_el else None
                         company = await company_el.evaluate("(el) => el.innerText") if company_el else None
