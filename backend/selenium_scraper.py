@@ -53,12 +53,12 @@ class SeleniumJobScraper:
                         return None
                     
                 for card in cards:
-                    title    = safe_text(card, "h2.jobTitle span")
+                    title    = safe_text(card, "h3.jobTitle span")
                     company  = safe_text(card, "[data-testid='company-name']")
                     location = safe_text(card, "[data-testid='text-location']")
                     salary   = safe_text(card, "div.jobMetaDataGroup div")
                     snippet  = safe_text(card, "div.slider_sub_item div")
-                    url      = safe_attr(card, "h2.jobTitle a", "href")
+                    url      = safe_attr(card, "h3.jobTitle a", "href")
 
                     if url and url.startswith("/"):
                         url = f"{self.base_url.rstrip}{url}"
